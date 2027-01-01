@@ -1,0 +1,172 @@
+<html lang="ku" dir="rtl">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>ڕاست هەڕە</title>
+  <meta name="description" content="ڕاست هەڕە (Rast Here): تەکسییەکا خراب. خەلکەکێ باش. یارییەکا ب بادینی. A funny taxi game in Badini Kurdish, free in the browser.">
+  <link rel="canonical" href="https://sarok.rf.gd/">
+  <meta property="og:title" content="ڕاست هەڕە">
+  <meta property="og:description" content="تەکسییەکا خراب. خەلکەکێ باش. یارییەکا ب بادینی">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sarok.rf.gd/">
+  <meta property="og:image" content="https://rast-here.pages.dev/share.jpg">
+  <meta property="og:image:width" content="900">
+  <meta property="og:image:height" content="900">
+  <meta name="claude:search" content="ڕاست هەڕە: a funny 3D taxi driving game in Badini Kurdish. The player drives an old white and orange taxi through a fictional town, picks up passengers with voices, earns money and repairs the car. Played in the browser with keyboard or touch buttons.">
+  <style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#1a1410;color:#fff6e6;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}.h{position:fixed;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}.h.on{opacity:1}
+#money{top:max(14px,env(safe-area-inset-top));left:18px;font-size:26px;font-weight:700;direction:ltr;text-shadow:0 2px 6px #000a}#money small{font-size:13px;opacity:.8;margin-left:5px}
+#map{left:16px;bottom:16px;width:168px;height:168px;border-radius:50%;border:3px solid #f2b13c;box-shadow:0 4px 18px #0008;background:#7a6a55}
+#goal{top:16px;right:16px;max-width:min(46vw,420px);background:#1a1410c9;border-right:4px solid #f2b13c;padding:9px 14px;font-size:17px;line-height:1.6;border-radius:4px}
+#meter{top:78px;right:16px;width:210px;font-size:14px}#meter div{height:11px;background:#0008;border-radius:9px;overflow:hidden;margin-top:4px}#meter u{display:block;height:100%;border-radius:9px;transition:width .2s}
+#mirror{top:12px;left:50%;width:min(34vw,380px);aspect-ratio:3.1;transform:translateX(-50%);border:5px solid #17120f;border-radius:20px 20px 30px 30px;box-shadow:0 6px 18px #0009,inset 0 0 14px #0008}
+#sub{bottom:34px;left:50%;transform:translateX(-50%);max-width:min(720px,60vw);text-align:center;background:#140f0cd9;border-radius:14px;padding:10px 22px 12px}#sub b{color:#f2b13c;font-size:14px;display:block}#sub p{font-size:22px;line-height:1.65}#sub i{display:block;direction:ltr;font-size:14px;opacity:.72;font-style:normal}#sub[data-who=me] b{color:#8fc7e8}
+#prompt{bottom:158px;left:50%;transform:translateX(-50%);background:#f2b13c;color:#241a10;font-size:18px;font-weight:700;border-radius:30px;padding:9px 20px}#prompt.on{pointer-events:auto;cursor:pointer}kbd{font:700 13px monospace;background:#0003;border-radius:5px;padding:2px 7px;margin-left:8px}
+#choice{bottom:150px;left:50%;transform:translateX(-50%);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:min(860px,94vw)}#choice.on{pointer-events:auto}#sub.on{pointer-events:auto;cursor:pointer}.talk #sub.on::after{content:'⏭';position:absolute;right:-14px;top:-16px;width:38px;height:32px;border-radius:16px;background:#f2b13c;color:#241a10;font-size:18px;line-height:32px;text-align:center}#turn{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#1a1410f5;text-align:center}#turn.on{display:flex}#turn p{font-size:26px;font-weight:700;color:#ffc24a}#turn .ph{width:58px;height:104px;border:5px solid #fff6e6;border-radius:12px;animation:trn 2.4s ease-in-out infinite}#turngo{font-size:30px;padding:14px 34px}#turnok{border:0;background:none;color:#fff9;font:16px inherit;font-family:inherit;text-decoration:underline;padding:12px}@keyframes trn{0%,25%{transform:none}60%,100%{transform:rotate(-90deg)}}#choice h3{width:100%;text-align:center;text-shadow:0 2px 6px #000}#choice button,.btn{font:700 19px inherit;font-family:inherit;border:0;border-radius:12px;background:#f2b13c;color:#241a10;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #a86f16}#choice button:hover,.btn:hover{background:#ffc75c}
+#toast{position:fixed;top:32%;left:50%;transform:translate(-50%,12px);opacity:0;font-size:30px;font-weight:800;text-shadow:0 3px 10px #000c;transition:.25s;pointer-events:none;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.good{color:#ffd76a}#toast.bad{color:#ff9a85}
+#card{top:24%;left:50%;transform:translateX(-50%);background:#fff3dc;color:#2c2015;border-radius:12px;padding:20px 30px;min-width:290px;box-shadow:0 14px 40px #000a}#card .st{text-align:center;font-size:42px;letter-spacing:6px}#card s{text-decoration:none;color:#d8c6a4}#card s.y{color:#e9a020}#card .r{display:flex;justify-content:space-between;gap:30px;padding:6px 0;border-top:1px dashed #c9b48c;font-size:18px}
+#title,#garage{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:linear-gradient(#1a141033,#1a1410cc)}#title.on,#garage.on{display:flex}h1{font-size:min(13vw,104px);line-height:1.25;color:#ffc24a;text-shadow:0 5px 0 #7c3d10,0 12px 30px #000a}#title p{font-size:20px;text-shadow:0 2px 6px #000}#title .k{font-size:15px;opacity:.88;line-height:2}
+#garage{background:#1a1410e6;overflow:auto}#shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(900px,92vw)}#shop button{font-family:inherit;text-align:right;border:2px solid #f2b13c55;background:#2a2019;color:#fff6e6;border-radius:12px;padding:14px;font-size:18px;cursor:pointer}#shop button:disabled{opacity:.45}#shop em{display:block;font-style:normal;color:#f2b13c;direction:ltr;text-align:right}#debt{width:min(520px,80vw)}#debt div{height:16px;border-radius:9px;background:#000a;overflow:hidden;margin-top:6px}#debt u{display:block;height:100%;background:#5fbf6a}
+#top{position:fixed;left:18px;top:56px;display:flex;gap:8px;z-index:5}#top button{font:700 13px sans-serif;border:0;border-radius:8px;background:#1a1410b0;color:#fff;padding:7px 10px;cursor:pointer}#top .sel{background:#f2b13c;color:#241a10}
+#touch{display:none;position:fixed;inset:auto 0 0 0;height:0}.touch #touch{display:block}#touch button{position:fixed;border:2px solid #fff8;background:#1a141088;color:#fff;border-radius:50%;width:78px;height:78px;font:700 24px inherit;font-family:inherit;touch-action:none}#touch button.dn{background:#f2b13c;color:#241a10}
+.touch #map{top:96px;bottom:auto;width:104px;height:104px}.touch #sub{bottom:12px;max-width:44vw;padding:6px 14px}.touch #sub p{font-size:17px}.touch #prompt{bottom:110px}.touch #choice{bottom:96px}.touch #goal{font-size:14px;max-width:32vw}.touch kbd{display:none}
+#level{left:18px;top:98px;font-size:14px;width:120px;direction:ltr}#level b{color:#f2b13c;font-size:20px}#level div,#skill div{height:6px;background:#0008;border-radius:5px;overflow:hidden}#level u,#skill u{display:block;height:100%;background:#f2b13c}#goals{right:16px;top:134px;font-size:14px;line-height:2;text-shadow:0 1px 4px #000}#goals .d{color:#8fe08f}#goals i{font-style:normal;color:#f2b13c;direction:ltr;unicode-bidi:isolate}#skill{top:44%;left:26px;width:150px;text-align:left;direction:ltr;text-shadow:0 2px 8px #000}#skill b{font-size:46px;color:#ffd24a;line-height:1}#skill span{display:block;font-size:18px;direction:rtl}@keyframes pop{0%{transform:scale(1.5)}100%{transform:none}}#skill.pop b{animation:pop .25s}#clock{top:104px;left:50%;transform:translateX(-50%);font:800 30px monospace;direction:ltr;text-shadow:0 2px 8px #000}#clock.late{color:#ff7a66}.touch #goals{top:118px;font-size:13px}.touch #goals div:nth-child(n+2){display:none}.touch #level{display:none}.touch #skill{top:30%}
+#load{position:fixed;inset:0;background:#1a1410;display:flex;align-items:center;justify-content:center;font-size:26px;color:#f2b13c;z-index:9}#log{position:fixed;left:0;top:0;direction:ltr;font:11px monospace;z-index:20;white-space:pre-wrap;display:none}
+.touch #title .k{display:none}.touch #title.on~#touch,body.touch:has(#title.on) #touch,body.touch:has(#title.on) #top{display:none}
+@media(orientation:portrait){.touch #sub{max-width:92vw;width:92vw;bottom:200px}.touch #prompt{bottom:300px;white-space:nowrap}.touch #choice{bottom:300px}.touch #mirror{top:70px;width:52vw;left:62%}.touch #goal{max-width:52vw}.touch #map{top:104px}.touch #goals{top:190px}.touch #meter{top:150px;width:150px}.touch #level{display:none}}
+#choice{z-index:7}#garage{z-index:8;touch-action:pan-y;justify-content:safe center;padding:12px 0}#garage *{touch-action:pan-y}
+@media(max-height:520px){#card{top:5%;padding:8px 22px}#card .st{font-size:28px;line-height:1.3}#card .r{font-size:15px;padding:3px 0}#garage{gap:8px}#shop{grid-template-columns:repeat(3,1fr);gap:8px}#shop button{padding:7px 12px;font-size:15px}#garage h2{font-size:20px}}
+#sub.air{background:#0f1a22b8;padding:6px 18px 8px}#sub.air b{color:#7fd0c4;font-size:12px}#sub.air p{font-size:17px;opacity:.94}.touch #sub.air p{font-size:14px;line-height:1.5}
+#film{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}#film.on{opacity:1}#film:before,#film:after{content:'';position:absolute;left:0;right:0;height:9vh;background:#000}#film:before{top:0}#film:after{bottom:0}#film b{position:absolute;top:calc(9vh + 8px);left:50%;transform:translateX(-50%);color:#ff3b30;font:700 16px monospace;direction:ltr;text-shadow:0 1px 4px #000}#flash{position:fixed;inset:0;background:#eef4ff;opacity:0;pointer-events:none;z-index:2}
+#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5vh;pointer-events:none;opacity:0;transition:opacity 1.6s;z-index:3;text-align:center}#end.on{opacity:1}#end h1{font-size:min(12vw,18vh,110px)}#end p{font-size:20px;text-shadow:0 2px 8px #000}#end div{display:flex;gap:22px;font-size:18px;margin-top:8px;text-shadow:0 2px 8px #000}
+.en #goal,.en #prompt span,.en #toast,.en #choice button,.en #goals div,.en #meter span,.en #sub b,.en #card .r span,.en #title .k,.en #shop button,.en #debt span,.en #end p{direction:ltr;unicode-bidi:isolate}
+#live{right:16px;top:82px;width:300px;padding:9px 12px 10px;border-radius:14px;background:#120d12b8}#live span{display:flex;gap:9px;align-items:center;direction:ltr;font-size:17px}#live span i{background:#e8203f;border-radius:6px;padding:1px 8px;font:700 13px sans-serif}#live div{display:flex;flex-direction:column;justify-content:flex-end;height:178px;overflow:hidden}#live p{font-size:16px;line-height:1.45;margin-top:5px;animation:cm .25s}#live u{display:block;text-decoration:none;color:#8fd0ff;font-size:12px;line-height:1.3}@keyframes cm{from{opacity:0;transform:translateY(14px)}}#live.dead{background:#000}#live.dead span,#live.dead div{opacity:0}.living #goals,.living #meter{visibility:hidden}.touch #live{top:66px;width:205px;padding:6px 10px}.touch #live div{height:92px}.touch #live p{font-size:13px;margin-top:2px;line-height:1.35}.touch #live u{display:inline;font-size:11px;margin-inline-end:6px}@media(orientation:portrait){.touch #live{top:176px;width:52vw}}#rad.no{position:relative;opacity:.75}#rad.no:after{content:"";position:absolute;left:18%;right:18%;top:calc(50% - 1px);height:3px;border-radius:2px;background:#ff5a47;transform:rotate(-35deg)}#again{display:none;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));border:0;border-radius:10px;background:#1a1410b0;color:#fffd;font:15px inherit;font-family:inherit;padding:10px 16px;cursor:pointer}#sure{display:none;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}#sure p{width:100%;color:#ffb0a0;font-weight:700;font-size:21px}#wipe{background:#5b4a3c;color:#fff6e6;box-shadow:0 4px 0 #2c231b}#title.sure #go,#title.sure #again,#title.sure #cont{display:none!important}#title.sure #sure{display:flex}
+#load{flex-direction:column;gap:18px}#bar{width:min(70vw,360px);height:10px;border-radius:9px;background:#fff2;overflow:hidden}#bar u{display:block;height:100%;width:0;background:#f2b13c}</style>
+ </head>
+ <body>
+  <canvas id="c"></canvas>
+  <div id="film">
+   <b></b>
+  </div> 
+  <div id="money" class="h">
+   <b>0</b>
+   <small>IQD</small>
+  </div>
+  <div id="mirror" class="h"></div>
+  <canvas id="map" class="h" width="336" height="336"></canvas>
+  <div id="goal" class="h"></div>
+  <div id="meter" class="h">
+   <span></span>
+   <div>
+    <u></u>
+   </div>
+  </div> 
+  <div id="level" class="h">
+   ★ 
+   <b>1</b>
+   <div>
+    <u></u>
+   </div>
+  </div>
+  <div id="goals" class="h"></div>
+  <div id="skill" class="h">
+   <b></b>
+   <span></span>
+   <div>
+    <u></u>
+   </div>
+  </div>
+  <div id="clock" class="h"></div>
+  <div id="live" class="h">
+   <span><i>● LIVE</i> <b>40</b></span>
+   <div></div>
+  </div> 
+  <div id="sub" class="h">
+   <b></b>
+   <p></p>
+   <i></i>
+  </div>
+  <div id="prompt" class="h">
+   <kbd>E</kbd>
+   <span></span>
+  </div>
+  <div id="choice" class="h"></div>
+  <div id="toast"></div>
+  <div id="flash"></div>
+  <div id="end">
+   <h1>ڕاست هەڕە</h1>
+   <p>تەکسیا خالێ سلێمان</p>
+   <div></div>
+  </div>
+  <div id="card" class="h"></div> 
+  <div id="top">
+   <button id="en">EN</button>
+   <button id="snd">♪</button>
+   <button id="cam">◉</button>
+   <button id="rad" title="T">📻</button>
+   <button id="fs" style="display:none">⛶</button>
+  </div> 
+  <button id="res" title="R" style="display:none;position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:20;border:0;border-radius:14px;padding:10px 20px;background:#f2b13c;color:#241a10;font:700 26px inherit;cursor:pointer">↺ R</button>
+  <div id="touch">
+   <button data-k="R" style="left:104px;bottom:20px">▶</button>
+   <button data-k="L" style="left:16px;bottom:20px">◀</button>
+   <button data-k="U" style="right:16px;bottom:96px">▲</button>
+   <button data-k="D" style="right:16px;bottom:10px">▼</button>
+   <button data-k="H" style="right:104px;bottom:14px;font-size:16px" data-tr="">هۆرن</button>
+   <button data-k="S" style="right:104px;bottom:100px;font-size:15px;line-height:1.1" aria-label="handbrake">⟲<br>P</button>
+  </div> 
+  <div id="title">
+   <h1>ڕاست هەڕە</h1>
+   <p style="font-size:30px;font-weight:700;color:#ffe2a8" data-tr="">تەکسیا خالێ سلێمان</p>
+   <p data-tr="">تەکسییەکا خراب. خەلکەکێ باش.</p>
+   <p id="cont" data-tr="" style="display:none;font-size:22px;font-weight:700;color:#8fe08f"></p>
+   <button class="btn" id="go" data-tr="">دەست پێ بکە</button>
+   <button id="again" data-tr="">ژ ڕۆژا ئێکێ دەست پێ بکە</button>
+   <div id="sure">
+    <p data-tr="">پارە و ڕۆژێن تە هەمی دێ چن!</p>
+    <button class="btn" id="keep" data-tr="">نە، بەردەوام بە</button>
+    <button class="btn" id="wipe" data-tr="">بەلێ، ژ ڕۆژا ئێکێ</button>
+   </div>
+   <div class="k">
+    W A S D یان ▲◀▼▶ : هاژۆتن &nbsp; • &nbsp; H : هۆرن &nbsp; • &nbsp; Space : برێکا دەستی &nbsp; • &nbsp; E : ئاخڤتن &nbsp; • &nbsp; C : کامێرە &nbsp; • &nbsp; T : ل ڕادیۆیێ بدە
+   </div>
+  </div> 
+  <div id="garage">
+   <h1 style="font-size:52px" data-tr="">گەراجا خالێ سلێمان</h1>
+   <div id="debt">
+    <span></span>
+    <div>
+     <u></u>
+    </div>
+   </div>
+   <div id="shop"></div>
+   <button class="btn" id="bye" data-tr="">هەڕە</button>
+  </div> 
+  <div id="turn">
+   <div class="ph"></div>
+   <p data-tr="">تەلەفۆنا خۆ بزڤڕینە</p>
+   <button class="btn" id="turngo">⟳ ⛶</button>
+   <button id="turnok" data-tr="">هۆسا باشە</button>
+  </div> 
+  <div id="load">
+   تەکسی گەرم دبیت...
+   <div id="bar">
+    <u></u>
+   </div>
+   <span id="pct" dir="ltr">0%</span>
+  </div>
+  <pre id="log"></pre>
+  <script>{
+let ls;try{localStorage.tx_t='1';delete localStorage.tx_t}catch(e){try{Object.defineProperty(window,'localStorage',{value:{},configurable:true})}catch(e){}}
+const SZ={"t":[["json/t0.json",3143582],["json/t1.json",4082086],["json/t2.json",2757438],["json/t3.json",3915390]],"s":[["json/s0.json",2035055],["json/s1.json",1206719]]},P={},el=s=>document.querySelector(s),small=/touch/.test(location.hash)||matchMedia('(pointer:coarse)').matches,all=SZ[small?'s':'t'],need=all.reduce((a,x)=>a+x[1],0)+2494238;
+let got=0;const show=n=>{got+=n;const p=Math.min(99,got/need*100);el('#bar u').style.width=p+'%';el('#pct').textContent=p.toFixed(0)+'%'};
+const fail=e=>{el('#pct').textContent='⚠ '+(e&&e.message||e)+'  ↻';el('#load').onclick=()=>location.reload()};
+window.PIC=k=>P[k];
+const raw=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u};
+const load=async(u,see,txt)=>{for(let t=0;;t++){let n=0;try{const r=await fetch('./'+u);if(!r.ok)throw Error(u+' '+r.status);const c=[],rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;see&&show(value.length)}if(txt)return new Blob(c,{type:'text/javascript'});return JSON.parse(await new Blob(c).text())}catch(e){see&&show(-n);if(t>2)throw e;await new Promise(r=>setTimeout(r,800*(t+1)))}}};
+const js=(u,ok)=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(Error(u));document.body.append(s)});
+addEventListener('error',e=>{if(el('#load'))fail(e.message)});addEventListener('unhandledrejection',e=>{if(el('#load'))fail(e.reason)});
+(async()=>{const gm=load('game.js',1,1);gm.catch(()=>{});await Promise.all(all.map(async x=>{const o=await load(x[0],1);for(const k in o)P[k]=URL.createObjectURL(new Blob([raw(o[k])],{type:'image/jpeg'}))}));window.STATS=1;window.VOICES={};window.MUSIC={};for(const m of["ciyaye_bilind", "derge_vekiri", "dil_giran", "govend", "kere_min", "kilila_min", "mirishk", "pez_u_teksi", "sheva_berav", "sira_panzine", "tayen_nu", "zavaye_dereng"])MUSIC[m]='./m/'+m+'.mp3';await Promise.all(Array.from({length:4},(_,i)=>load('json/voices'+i+'.json').then(o=>{for(const k in o)VOICES[k]='a,'+o[k]})));await js(URL.createObjectURL(await gm));el('#pct')&&(el('#pct').textContent='99%')})().catch(fail)}</script> 
+ </body>
+</html>
